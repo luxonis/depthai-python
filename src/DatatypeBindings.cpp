@@ -29,6 +29,7 @@ void bind_pointcloudconfig(pybind11::module& m, void* pCallstack);
 void bind_pointclouddata(pybind11::module& m, void* pCallstack);
 void bind_imagealignconfig(pybind11::module& m, void* pCallstack);
 void bind_objecttrackerconfig(pybind11::module& m, void* pCallstack);
+void bind_camerarecoveryevent(pybind11::module& m, void* pCallstack);
 
 void DatatypeBindings::addToCallstack(std::deque<StackFunction>& callstack) {
      // Bind common datatypebindings
@@ -61,6 +62,7 @@ void DatatypeBindings::addToCallstack(std::deque<StackFunction>& callstack) {
     callstack.push_front(bind_pointclouddata);
     callstack.push_front(bind_imagealignconfig);
     callstack.push_front(bind_objecttrackerconfig);
+    callstack.push_front(bind_camerarecoveryevent);
 }
 
 void DatatypeBindings::bind(pybind11::module& m, void* pCallstack){
@@ -105,6 +107,7 @@ void DatatypeBindings::bind(pybind11::module& m, void* pCallstack){
         .value("TrackedFeatures", DatatypeEnum::TrackedFeatures)
         .value("PointCloudConfig", DatatypeEnum::PointCloudConfig)
         .value("PointCloudData", DatatypeEnum::PointCloudData)
+        .value("CameraRecoveryEvent", DatatypeEnum::CameraRecoveryEvent)
     ;
 
 }

@@ -215,6 +215,7 @@ std::vector<const char *> camCtrlAttr;
         .def("setStrobeExternal", &CameraControl::setStrobeExternal, py::arg("gpioNumber"), py::arg("activeLevel"), DOC(dai, CameraControl, setStrobeExternal))
         .def("setStrobeDisable", &CameraControl::setStrobeDisable, DOC(dai, CameraControl, setStrobeDisable))
         .def("setRecoveryEnabled", &CameraControl::setRecoveryEnabled, py::arg("enable"), DOC(dai, CameraControl, setRecoveryEnabled))
+        .def("requestRecoveryStatus", &CameraControl::requestRecoveryStatus, DOC(dai, CameraControl, requestRecoveryStatus))
         .def("setAutoFocusMode", &CameraControl::setAutoFocusMode, py::arg("mode"), DOC(dai, CameraControl, setAutoFocusMode))
         .def("setAutoFocusTrigger", &CameraControl::setAutoFocusTrigger, DOC(dai, CameraControl, setAutoFocusTrigger))
         .def("setAutoFocusLensRange", &CameraControl::setAutoFocusLensRange, py::arg("infinityPosition"), py::arg("macroPosition"), DOC(dai, CameraControl, setAutoFocusLensRange))

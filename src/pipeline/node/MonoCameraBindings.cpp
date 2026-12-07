@@ -56,6 +56,7 @@ void bind_monocamera(pybind11::module& m, void* pCallstack){
         .def_readonly("out",  &MonoCamera::out, DOC(dai, node, MonoCamera, out))
         .def_readonly("raw",  &MonoCamera::raw, DOC(dai, node, MonoCamera, raw))
         .def_readonly("frameEvent",  &MonoCamera::frameEvent, DOC(dai, node, MonoCamera, frameEvent))
+        .def_readonly("recoveryEvents", &MonoCamera::recoveryEvents, DOC(dai, node, MonoCamera, recoveryEvents))
         .def_readonly("initialControl",  &MonoCamera::initialControl, DOC(dai, node, MonoCamera, initialControl))
         .def("setCamId", [](MonoCamera& c, int64_t id) {
             // Issue an deprecation warning

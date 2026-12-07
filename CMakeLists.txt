@@ -160,6 +160,7 @@ pybind11_add_module(${TARGET_NAME}
     src/pipeline/datatype/PointCloudDataBindings.cpp
     src/pipeline/datatype/ImageAlignConfigBindings.cpp
     src/pipeline/datatype/ObjectTrackerConfigBindings.cpp
+    src/pipeline/datatype/CameraRecoveryEventBindings.cpp
 )
 
 if(WIN32)
