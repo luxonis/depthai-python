@@ -78,6 +78,7 @@ void bind_colorcamera(pybind11::module& m, void* pCallstack){
         .def_readwrite("numFramesPoolPreview", &ColorCameraProperties::numFramesPoolPreview)
         .def_readwrite("numFramesPoolStill", &ColorCameraProperties::numFramesPoolStill)
         .def_readwrite("eventFilter", &ColorCameraProperties::eventFilter)
+        .def_readwrite("recoveryConfig", &ColorCameraProperties::recoveryConfig)
     ;
 
     // ColorCamera node
@@ -199,6 +200,8 @@ void bind_colorcamera(pybind11::module& m, void* pCallstack){
         .def("getCamera", &ColorCamera::getCamera, DOC(dai, node, ColorCamera, getCamera))
 
         .def("setRawOutputPacked", &ColorCamera::setRawOutputPacked, py::arg("packed"), DOC(dai, node, ColorCamera, setRawOutputPacked))
+        .def("setRecoveryConfig", &ColorCamera::setRecoveryConfig, py::arg("config"), DOC(dai, node, ColorCamera, setRecoveryConfig))
+        .def("getRecoveryConfig", &ColorCamera::getRecoveryConfig, DOC(dai, node, ColorCamera, getRecoveryConfig))
         ;
     // ALIAS
     daiNodeModule.attr("ColorCamera").attr("Properties") = colorCameraProperties;

@@ -97,6 +97,7 @@ void bind_camera(pybind11::module& m, void* pCallstack){
         .def_readwrite("warpMeshStepWidth", &CameraProperties::warpMeshStepWidth)
         .def_readwrite("warpMeshStepHeight", &CameraProperties::warpMeshStepHeight)
         .def_readwrite("rawPacked", &CameraProperties::rawPacked)
+        .def_readwrite("recoveryConfig", &CameraProperties::recoveryConfig)
     ;
 
     // Camera node
@@ -173,6 +174,8 @@ void bind_camera(pybind11::module& m, void* pCallstack){
         .def("getCalibrationAlpha", &Camera::getCalibrationAlpha, DOC(dai, node, Camera, getCalibrationAlpha))
 
         .def("setRawOutputPacked", &Camera::setRawOutputPacked, py::arg("packed"), DOC(dai, node, Camera, setRawOutputPacked))
+        .def("setRecoveryConfig", &Camera::setRecoveryConfig, py::arg("config"), DOC(dai, node, Camera, setRecoveryConfig))
+        .def("getRecoveryConfig", &Camera::getRecoveryConfig, DOC(dai, node, Camera, getRecoveryConfig))
         ;
     // ALIAS
     daiNodeModule.attr("Camera").attr("Properties") = cameraProperties;

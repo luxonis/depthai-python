@@ -24,6 +24,7 @@
 #include "depthai-shared/common/RotatedRect.hpp"
 #include "depthai-shared/common/Rect.hpp"
 #include "depthai-shared/common/StereoPair.hpp"
+#include "depthai-shared/common/CameraRecoveryConfig.hpp"
 #include "depthai-shared/common/Colormap.hpp"
 #include "depthai-shared/common/FrameEvent.hpp"
 #include "depthai-shared/common/Interpolation.hpp"
@@ -64,6 +65,7 @@ void CommonBindings::bind(pybind11::module& m, void* pCallstack){
     py::class_<RotatedRect> rotatedRect(m, "RotatedRect", DOC(dai, RotatedRect));
     py::class_<Rect> rect(m, "Rect", DOC(dai, Rect));
     py::class_<StereoPair> stereoPair(m, "StereoPair", DOC(dai, StereoPair));
+    py::class_<CameraRecoveryConfig> cameraRecoveryConfig(m, "CameraRecoveryConfig", DOC(dai, CameraRecoveryConfig));
     py::enum_<CameraExposureOffset> cameraExposureOffset(m, "CameraExposureOffset");
     py::enum_<Colormap> colormap(m, "Colormap", DOC(dai, Colormap));
     py::enum_<FrameEvent> frameEvent(m, "FrameEvent", DOC(dai, FrameEvent));
@@ -122,6 +124,16 @@ void CommonBindings::bind(pybind11::module& m, void* pCallstack){
             stream << stereoPair;
             return stream.str();
         })
+        ;
+
+    cameraRecoveryConfig
+        .def(py::init<>())
+        .def_readwrite("fullRecoveryLimit", &CameraRecoveryConfig::fullRecoveryLimit, DOC(dai, CameraRecoveryConfig, fullRecoveryLimit))
+        .def_readwrite("gaveUpFirstRetryMs", &CameraRecoveryConfig::gaveUpFirstRetryMs, DOC(dai, CameraRecoveryConfig, gaveUpFirstRetryMs))
+        .def_readwrite("gaveUpRetryMs", &CameraRecoveryConfig::gaveUpRetryMs, DOC(dai, CameraRecoveryConfig, gaveUpRetryMs))
+        .def_readwrite("phaseCorrectionLimit", &CameraRecoveryConfig::phaseCorrectionLimit, DOC(dai, CameraRecoveryConfig, phaseCorrectionLimit))
+        .def_readwrite("deferralLimit", &CameraRecoveryConfig::deferralLimit, DOC(dai, CameraRecoveryConfig, deferralLimit))
+        .def_readwrite("rateSustainMs", &CameraRecoveryConfig::rateSustainMs, DOC(dai, CameraRecoveryConfig, rateSustainMs))
         ;
 
     timestamp

@@ -47,6 +47,7 @@ void bind_monocamera(pybind11::module& m, void* pCallstack){
         .def_readwrite("numFramesPool", &MonoCameraProperties::numFramesPool)
         .def_readwrite("numFramesPoolRaw", &MonoCameraProperties::numFramesPoolRaw)
         .def_readwrite("eventFilter", &MonoCameraProperties::eventFilter)
+        .def_readwrite("recoveryConfig", &MonoCameraProperties::recoveryConfig)
         ;
 
     // Node
@@ -101,6 +102,8 @@ void bind_monocamera(pybind11::module& m, void* pCallstack){
         .def("getCamera", &MonoCamera::getCamera, DOC(dai, node, MonoCamera, getCamera))
 
         .def("setRawOutputPacked", &MonoCamera::setRawOutputPacked, py::arg("packed"), DOC(dai, node, MonoCamera, setRawOutputPacked))
+        .def("setRecoveryConfig", &MonoCamera::setRecoveryConfig, py::arg("config"), DOC(dai, node, MonoCamera, setRecoveryConfig))
+        .def("getRecoveryConfig", &MonoCamera::getRecoveryConfig, DOC(dai, node, MonoCamera, getRecoveryConfig))
         ;
     // ALIAS
     daiNodeModule.attr("MonoCamera").attr("Properties") = monoCameraProperties;
