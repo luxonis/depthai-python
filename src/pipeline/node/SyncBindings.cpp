@@ -33,6 +33,7 @@ void bind_sync(pybind11::module& m, void* pCallstack){
         .def_readwrite("syncThresholdNs", &SyncProperties::syncThresholdNs)
         .def_readwrite("syncAttempts", &SyncProperties::syncAttempts)
         .def_readwrite("processor", &SyncProperties::processor, DOC(dai, SyncProperties, processor))
+        .def_readwrite("permissive", &SyncProperties::permissive, "Permissive mode, see Sync.setPermissive()")
         ;
 
     // Node
@@ -45,6 +46,11 @@ void bind_sync(pybind11::module& m, void* pCallstack){
         .def("getProcessor", &Sync::getProcessor, DOC(dai, node, Sync, getProcessor))
         .def("getSyncThreshold", &Sync::getSyncThreshold, DOC(dai, node, Sync, getSyncThreshold))
         .def("getSyncAttempts", &Sync::getSyncAttempts, DOC(dai, node, Sync, getSyncAttempts))
+        .def("setPermissive", &Sync::setPermissive, py::arg("permissive"),
+             "Permissive mode on or off (default off). On: an input linked directly from a camera output is left out "
+             "of the groups while the recovery of that camera reports a stall, or while the camera is stopped, until "
+             "the camera delivers a frame again. The other inputs are grouped as usual.")
+        .def("getPermissive", &Sync::getPermissive, "Permissive mode, see setPermissive()")
         ;
     daiNodeModule.attr("Sync").attr("Properties") = syncProperties;
 
