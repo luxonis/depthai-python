@@ -49,8 +49,9 @@ void bind_sync(pybind11::module& m, void* pCallstack){
         .def("setPermissive", &Sync::setPermissive, py::arg("permissive"),
              "Permissive mode on or off (default off). On: an input linked directly from a camera output is left out "
              "of the groups while that camera delivers no frames (from its stall deadline or from a stop, until its "
-             "next frame). Only cameras that the automatic recovery watches qualify; with the recovery off, only a "
-             "stop leaves the input out. The other inputs are grouped as usual.")
+             "next frame). An input linked from StereoDepth, MessageDemux, Sync or ImageManip is left out while one of "
+             "the cameras upstream of that node delivers no frames. Only cameras that the automatic recovery watches "
+             "qualify; with the recovery off, only a stop leaves the input out. The other inputs are grouped as usual.")
         .def("getPermissive", &Sync::getPermissive, "Permissive mode, see setPermissive()")
         ;
     daiNodeModule.attr("Sync").attr("Properties") = syncProperties;
